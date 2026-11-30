@@ -1,5 +1,8 @@
 package es.jllopezalvarez.psp.ut02hilos.ejercicios.ejercicio14;
 
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Queue;
 
 public class Cinta {
@@ -8,8 +11,8 @@ public class Cinta {
     private final int numMaxMismoTipo;
     private final int pesoMaximo;
 
-    public Cinta(Queue<Saco> cinta, int numMaximoSacos, int numMaxMismoTipo, int pesoMaximo) {
-        this.cinta = cinta;
+    public Cinta(int numMaximoSacos, int numMaxMismoTipo, int pesoMaximo) {
+        this.cinta = new LinkedList<>();
         this.numMaximoSacos = numMaximoSacos;
         this.numMaxMismoTipo = numMaxMismoTipo;
         this.pesoMaximo = pesoMaximo;
@@ -23,6 +26,8 @@ public class Cinta {
             System.out.printf("El productor %s tiene que esperar porque el saco no cabe.%n", nombreProductor);
             this.wait();
         }
+
+        this.cinta.add(saco);
 
         this.notifyAll();
     }
@@ -53,5 +58,9 @@ public class Cinta {
             return false;
 
         return true;
+    }
+
+    public List<Saco> getSacos() {
+        return this.cinta.stream().toList();
     }
 }

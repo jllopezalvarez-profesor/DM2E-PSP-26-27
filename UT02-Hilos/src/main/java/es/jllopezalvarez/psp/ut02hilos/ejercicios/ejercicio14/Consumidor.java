@@ -12,12 +12,12 @@ public class Consumidor extends Thread {
     public void run() {
         try {
             while(!this.isInterrupted()) {
-                // TODO: cambiar
+                Saco saco = cinta.quitarSaco(this.getName());
                 Thread.sleep(500);
             }
-            System.out.printf("El productor %s finaliza porque ha sido interrumpido (con flag).%n", this.getName());
+            System.out.printf("El consumidor %s finaliza porque ha sido interrumpido (con flag).%n", this.getName());
         } catch (InterruptedException e) {
-            System.out.printf("El productor %s finaliza porque ha sido interrumpido (con interrupción).%n", this.getName());
+            System.out.printf("El consumidor %s finaliza porque ha sido interrumpido (con interrupción).%n", this.getName());
         }
 
     }

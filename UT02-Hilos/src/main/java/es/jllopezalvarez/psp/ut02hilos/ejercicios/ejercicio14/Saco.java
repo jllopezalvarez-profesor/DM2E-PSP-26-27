@@ -14,7 +14,6 @@ public class Saco {
         this.peso = peso;
     }
 
-
     public Material getMaterial() {
         return material;
     }
@@ -30,4 +29,11 @@ public class Saco {
         return new Saco(materialAleatorio, pesoAleatorio);
     }
 
+    @Override
+    public String toString() {
+        return "Saco{" +
+                "material=" + material +
+                ", peso=" + peso +
+                '}';
+    }
 }
